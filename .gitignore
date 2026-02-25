@@ -1,0 +1,7 @@
+/target/
+*.log
+*.tmp
+*.iml
+/.idea/
+/.vscode/
+.DS_Store
