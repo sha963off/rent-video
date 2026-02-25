@@ -15,7 +15,8 @@ public class VideoService {
     }
 
     public List<Video> findAll() {
-        return videoRepository.findAll();
+        // only show videos that are currently available for rent
+        return videoRepository.findByAvailableTrue();
     }
 
     public Video findById(Long id) {
