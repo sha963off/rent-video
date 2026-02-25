@@ -12,4 +12,7 @@ public interface RentalRepository extends JpaRepository<Rental, Long> {
     List<Rental> findByUserAndActiveTrue(User user);
     long countByUserAndActiveTrue(User user);
     Optional<Rental> findByUserAndVideoAndActiveTrue(User user, Video video);
+
+    // all rentals (active and returned) for a user
+    List<Rental> findByUser(User user);
 }

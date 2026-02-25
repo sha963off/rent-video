@@ -64,4 +64,12 @@ public class RentalService {
         User user = userService.findByEmail(userEmail);
         return rentalRepository.findByUserAndActiveTrue(user);
     }
+
+    /**
+     * Return all rentals for the given user (active + returned)
+     */
+    public List<Rental> getAllRentals(String userEmail) {
+        User user = userService.findByEmail(userEmail);
+        return rentalRepository.findByUser(user);
+    }
 }

@@ -90,4 +90,29 @@ class RentalServiceTest {
         when(rentalRepository.findByUserAndVideoAndActiveTrue(user, video)).thenReturn(Optional.empty());
         assertThrows(ResourceNotFoundException.class, () -> rentalService.returnVideo(1L, "u@x.com"));
     }
+
+    @Test
+    void getHistory_returnsAll() {
+        User user = new User(1L, "u@x.com", "pw", "F", "L", UserRole.CUSTOMER);
+        Video v1 = new Video(1L, "A", "D", "G", true);
+        Video v2 = new Video(2L, "B", "E", "H", true);
+        Rental r1 = Rental.builder().id(10L).user(user).video(v1).active(true).build();
+        Rental r2 = Rental.builder().id(11L).user(user).video(v2).active(false).returnedAt(java.time.LocalDateTime.now()).build();
+        when(userService.findByEmail("u@x.com")).thenReturn(user);
+        when(rentalRepository.findByUser(user)).thenReturn(java.util.List.of(r1, r2));
+        var list = rentalService.getAllRentals("u@x.com");
+        assertEquals(2, list.size());
+    }
+
+    @Test
+    void getActive_onlyActive() {
+        User user = new User(1L, "u@x.com", "pw", "F", "L", UserRole.CUSTOMER);
+        Video v1 = new Video(1L, "A", "D", "G", true);
+        Rental r1 = Rental.builder().user(user).video(v1).active(true).build();
+        when(userService.findByEmail("u@x.com")).thenReturn(user);
+        when(rentalRepository.findByUserAndActiveTrue(user)).thenReturn(java.util.List.of(r1));
+        var list = rentalService.getActiveRentals("u@x.com");
+        assertEquals(1, list.size());
+        assertTrue(list.get(0).isActive());
+    }
 }

@@ -34,6 +34,8 @@ A Spring Boot RESTful API for managing an online video rental system.
 - `DELETE /api/videos/{id}` – delete video (ADMIN only)
 - `POST   /api/videos/{id}/rent` – rent a video (CUSTOMER or ADMIN)
 - `POST   /api/videos/{id}/return` – return a previously rented video
+- `GET    /api/rentals` – view rental history for authenticated user; admins may append `?userEmail=someone@example.com`
+- `GET    /api/rentals/active` – view active rentals (same rules)
 
 ### Notes
 - Users may have at most two active rentals. Attempting to rent a third video will result in a `400 Bad Request`.
